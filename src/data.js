@@ -1,0 +1,29 @@
+export const site = {
+  name: 'next time xd',
+  role: 'Video Editor & Motion Designer',
+  email: 'ilryuzaki423@gmail.com',
+  location: 'Algeria, MA — Working Worldwide',
+  whatsapp: 'https://wa.me/213654749282',
+  instagram: 'https://www.instagram.com/next_time_xd/',
+}
+
+export const capabilities = [
+  'Premiere Pro','After Effects','DaVinci Resolve','Cinema 4D',
+  'Blender','Figma','Photoshop','Illustrator',
+]
+
+export const services = [
+  { id:'01', title:'Video Editing', blurb:'Narrative pacing, rhythm and structure. From raw rushes to a cut that breathes.', tags:['Narrative','Trailers','Long-form','Social'] },
+  { id:'02', title:'Motion Design', blurb:'Kinetic typography, logo systems and title sequences. Motion that carries meaning.', tags:['Kinetic Type','Titles','Logo Reveals','Explainers'] },
+  { id:'03', title:'Color Grading', blurb:'Look development and finishing in DaVinci Resolve. Skin-true grades with signature palette.', tags:['Look Dev','Finishing','HDR','Film Emulation'] },
+  { id:'04', title:'Sound & Rhythm', blurb:'Sound design, mix and music supervision that locks every cut to the beat.', tags:['Sound Design','Mix','Music Sync'] },
+  { id:'05', title:'Creative Direction', blurb:'End-to-end visual direction for campaigns and artist projects.', tags:['Treatment','Art Direction','Pipeline'] },
+]
+
+export const projects = [
+  { id:'01', slug:'neon-drift', title:'NEON DRIFT', client:'Aperture Films', year:'2025', category:'Music Video', duration:'03:42', tags:['Edit','VFX','Grade'], color:'#8B6CFF', video:'', poster:'', href:'#' },
+  { id:'02', slug:'kinetic',    title:'KINETIC',    client:'Nova Studio',    year:'2025', category:'Brand Film',  duration:'01:18', tags:['Edit','Motion'],       color:'#C7FF4A', video:'', poster:'', href:'#' },
+  { id:'03', slug:'halcyon',    title:'HALCYON',    client:'Pulse Records',  year:'2024', category:'Short Film',  duration:'12:06', tags:['Edit','Sound','Grade'],color:'#6CC6FF', video:'', poster:'', href:'#' },
+  { id:'04', slug:'orbit',      title:'ORBIT',      client:'Helix Tech',     year:'2024', category:'Product Launch',duration:'00:45', tags:['3D','Motion'],        color:'#FF8B6C', video:'', poster:'', href:'#' },
+  { id:'05', slug:'afterglow',  title:'AFTERGLOW',  client:'Studio Void',    year:'2023', category:'Title Sequence',duration:'01:02', tags:['Design','Motion'],    color:'#FF6CA8', video:'', poster:'', href:'#' },
+]
