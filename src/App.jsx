@@ -370,7 +370,7 @@ const [isOpen, setIsOpen] = useState(false)
   }
   return (
     <article ref={cardRef} className={`group relative w-full ${even ? 'md:w-[86%]' : 'md:ml-auto md:w-[78%]'}`}>
-      <<a href={project.href} onClick={(e) => { e.preventDefault(); setIsOpen(true) }} onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block"> onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block">
+      <a href={project.href} onClick={(e) => { e.preventDefault(); setIsOpen(true) }} onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block">
         <div ref={mediaRef} className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#101017] md:rounded-[28px]" style={{ willChange: 'transform' }}>
           <div ref={parallaxRef} className="absolute inset-[-8%]"><ProjectMedia project={project} videoRef={videoRef} /></div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-70" />
@@ -397,8 +397,9 @@ const [isOpen, setIsOpen] = useState(false)
           <span className="card-meta hidden shrink-0 pt-2 text-right font-display text-[10px] uppercase tracking-[0.22em] text-bone/40 md:block">{project.client}</span>
         </div>
       </a>
+      {isOpen && <Lightbox project={project} onClose={() => setIsOpen(false)} />}
     </article>
-  ){isOpen && <Lightbox project={project} onClose={() => setIsOpen(false)} />}
+  )
 }
 
 function Works() {
