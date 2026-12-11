@@ -449,9 +449,9 @@ function Lightbox({ project, onClose }) {
   }, [])
 
   return (
-    <div 
+        <div 
       ref={boxRef} 
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/95 p-4 md:p-10 backdrop-blur-xl"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/95 p-4 md:p-10 backdrop-blur-xl cursor-auto"
     >
       {/* Close Button */}
       <button 
