@@ -350,6 +350,7 @@ function ProjectMedia({ project, videoRef, className = '', eager = false }) {
 function ProjectCard({ project, index }) {
   const cardRef = useRef(null), mediaRef = useRef(null), parallaxRef = useRef(null), videoRef = useRef(null)
   const even = index % 2 === 0
+const [isOpen, setIsOpen] = useState(false)
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(parallaxRef.current, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: cardRef.current, start: 'top bottom', end: 'bottom top', scrub: true } })
@@ -369,7 +370,7 @@ function ProjectCard({ project, index }) {
   }
   return (
     <article ref={cardRef} className={`group relative w-full ${even ? 'md:w-[86%]' : 'md:ml-auto md:w-[78%]'}`}>
-      <a href={project.href} onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block">
+      <<a href={project.href} onClick={(e) => { e.preventDefault(); setIsOpen(true) }} onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block"> onMouseEnter={onEnter} onMouseLeave={onLeave} data-cursor="play" className="block">
         <div ref={mediaRef} className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#101017] md:rounded-[28px]" style={{ willChange: 'transform' }}>
           <div ref={parallaxRef} className="absolute inset-[-8%]"><ProjectMedia project={project} videoRef={videoRef} /></div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-70" />
@@ -397,7 +398,7 @@ function ProjectCard({ project, index }) {
         </div>
       </a>
     </article>
-  )
+  ){isOpen && <Lightbox project={project} onClose={() => setIsOpen(false)} />}
 }
 
 function Works() {
@@ -426,7 +427,60 @@ function Works() {
     </section>
   )
 }
+/* ── lightbox ────────────────────────────────────────── */
+function Lightbox({ project, onClose }) {
+  const boxRef = useRef(null)
 
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.stop()
+    
+    const ctx = gsap.context(() => {
+      gsap.fromTo(boxRef.current, 
+        { opacity: 0, scale: 0.95 }, 
+        { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }
+      )
+    }, boxRef)
+    
+    return () => {
+      ctx.revert()
+      if (window.__lenis) window.__lenis.start()
+    }
+  }, [])
+
+  return (
+    <div 
+      ref={boxRef} 
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-ink/95 p-4 md:p-10 backdrop-blur-xl"
+    >
+      {/* Close Button */}
+      <button 
+        onClick={onClose} 
+        data-cursor="hover"
+        className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full border border-bone/20 text-bone transition-colors hover:border-lime hover:bg-lime hover:text-ink md:right-10 md:top-10 md:h-16 md:w-16"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+
+      {/* Video Container */}
+      <div className="relative aspect-video w-full max-w-[1400px] overflow-hidden rounded-xl bg-black ring-1 ring-bone/20 shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
+        {project.video ? (
+          <video 
+            src={project.video} 
+            autoPlay 
+            controls 
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-bone/40 font-display">
+            No video available
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
 /* ── showcase ────────────────────────────────────────── */
 function Showcase() {
   const sectionRef = useRef(null), previewRef = useRef(null)
