@@ -21,7 +21,7 @@ export const services = [
 ]
 
 export const projects = [
-  { id:'01', slug:'neon-drift', title:'NEON DRIFT', client:'Aperture Films', year:'2025', category:'Music Video', duration:'03:42', tags:['Edit','VFX','Grade'], color:'#8B6CFF', video:'', poster:'', href:'#' },
+  { id: '01', slug: 'Visuals', title: 'Recent Work', client: 'Personal', year: '2026', category: 'youtube video', duration: '00:21', tags: ['Edit'], color: '#8B6CFF', video: '/videos/video1.mp4', poster: '', href: '#' },
   { id:'02', slug:'kinetic',    title:'KINETIC',    client:'Nova Studio',    year:'2025', category:'Brand Film',  duration:'01:18', tags:['Edit','Motion'],       color:'#C7FF4A', video:'', poster:'', href:'#' },
   { id:'03', slug:'halcyon',    title:'HALCYON',    client:'Pulse Records',  year:'2024', category:'Short Film',  duration:'12:06', tags:['Edit','Sound','Grade'],color:'#6CC6FF', video:'', poster:'', href:'#' },
   { id:'04', slug:'orbit',      title:'ORBIT',      client:'Helix Tech',     year:'2024', category:'Product Launch',duration:'00:45', tags:['3D','Motion'],        color:'#FF8B6C', video:'', poster:'', href:'#' },
