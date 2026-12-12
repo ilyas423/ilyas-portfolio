@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { projects, services, capabilities, site } from './data'
-
 gsap.registerPlugin(ScrollTrigger)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
@@ -128,48 +127,6 @@ function Cursor() {
 }
 
 /* ── loader ──────────────────────────────────────────── */
-function Loader({ onDone }) {
-  const root = useRef(null), counterRef = useRef(null)
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const c = { v: 0 }
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => onDone?.() })
-      tl.from('.loader-letter', { yPercent: 130, duration: 1.05, stagger: 0.07 })
-        .to(c, { v: 100, duration: 2.1, ease: 'power2.inOut', onUpdate: () => { if (counterRef.current) counterRef.current.textContent = String(Math.round(c.v)).padStart(3, '0') } }, 0)
-        .to('.loader-bar-fill', { scaleX: 1, duration: 2.1, ease: 'power2.inOut' }, 0)
-        .to('.loader-letter', { yPercent: -130, duration: 0.85, stagger: 0.05, ease: 'expo.inOut' }, 2.3)
-        .to('.loader-meta', { opacity: 0, duration: 0.4 }, 2.4)
-        .to(root.current, { yPercent: -100, duration: 1.15, ease: 'expo.inOut' }, 2.7)
-    }, root)
-    return () => ctx.revert()
-  }, [onDone])
-  return (
-    <div ref={root} className="fixed inset-0 z-[95] flex flex-col justify-between overflow-hidden bg-ink px-6 py-8 md:px-12 md:py-10" style={{ willChange: 'transform' }}>
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vw] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/10 blur-[140px]" />
-      <div className="loader-meta relative flex items-center justify-between font-display text-[10px] uppercase tracking-[0.35em] text-bone/45">
-        <span>Portfolio 2026</span><span className="hidden md:block">Video Editor / Motion Designer</span>
-      </div>
-      <div className="relative flex flex-1 items-center justify-center">
-        <h1 className="flex font-display text-[16vw] font-medium leading-none tracking-tightest md:text-[11vw]">
-          {'ILYAS'.split('').map((l, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[0.06em]">
-              <span className="loader-letter inline-block will-change-transform">{l}</span>
-            </span>
-          ))}
-        </h1>
-      </div>
-      <div className="loader-meta relative">
-        <div className="mb-3 h-px w-full overflow-hidden bg-bone/10">
-          <div className="loader-bar-fill h-full w-full origin-left scale-x-0 bg-lime" />
-        </div>
-        <div className="flex items-center justify-between font-display text-[10px] uppercase tracking-[0.35em] text-bone/45">
-          <span>Loading experience</span><span ref={counterRef} className="text-lime">000</span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 /* ── nav ─────────────────────────────────────────────── */
 const NAV_LINKS = [
   { label: 'Work', id: '#work' },
@@ -564,6 +521,7 @@ function About() {
     return () => ctx.revert()
   }, [])
   const words = ABOUT_PARAGRAPH.split(' ')
+  
   return (
     <section id="about" ref={root} className="relative px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1600px]">
@@ -571,26 +529,26 @@ function About() {
           <span className="h-1 w-1 rounded-full bg-lime" />03 — About
         </div>
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10">
+          
+          {/* LEFT COLUMN: PHOTO */}
           <div className="md:col-span-4">
             <div className="relative aspect-[3/4] overflow-hidden rounded-[20px] bg-[#12121a] md:rounded-[28px]">
-              <div ref={imgRef} className="absolute inset-[-10%]">
-                <div className="absolute inset-0 bg-[radial-gradient(120%_100%_at_30%_0%,rgba(139,108,255,0.45),transparent_60%),radial-gradient(100%_100%_at_80%_100%,rgba(199,255,74,0.22),transparent_55%),linear-gradient(180deg,#16161f,#0B0B0F)]" />
-                <div className="absolute inset-0 flex items-end justify-center">
-                  <span className="mb-[-4%] font-display text-[28vw] leading-none tracking-tightest text-bone/[0.06] md:text-[13vw]">I</span>
-                </div>
-                <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.04)_0px,rgba(255,255,255,0.04)_1px,transparent_1px,transparent_4px)] opacity-50" />
-              </div>
+              <img 
+                ref={imgRef} 
+                src="/my-photo.png" 
+                alt="Ilyas Portrait" 
+                className="absolute inset-0 h-full w-full object-cover object-center" 
+              />
               <div className="pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset ring-bone/10 md:rounded-[28px]" />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between font-display text-[9px] uppercase tracking-[0.28em] text-bone/50">
-                <span>Portrait</span><span>Casablanca</span>
-              </div>
             </div>
+            
             <div className="mt-6 flex flex-wrap gap-2">
               {capabilities.slice(0, 4).map(c => (
                 <span key={c} className="rounded-full border border-bone/12 px-3 py-1.5 font-display text-[9px] uppercase tracking-[0.18em] text-bone/55">{c}</span>
               ))}
             </div>
           </div>
+          {/* RIGHT COLUMN: TEXT */}
           <div className="md:col-span-8 md:pl-10">
             <SplitText text="STORY FIRST. MOTION SECOND." className="mb-8 font-display text-[9vw] font-medium leading-[0.92] tracking-tightest text-bone md:text-[4.4vw]" />
             <p ref={paraRef} className="max-w-3xl font-display text-lg leading-[1.45] tracking-tight text-bone md:text-[1.7vw] md:leading-[1.4]">
@@ -608,6 +566,7 @@ function About() {
               ))}
             </div>
           </div>
+
         </div>
       </div>
     </section>
@@ -760,26 +719,26 @@ function Contact() {
 
 /* ── app ─────────────────────────────────────────────── */
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
   useSmoothScroll()
+  
   useEffect(() => {
-    const lenis = window.__lenis
-    if (!lenis) return
-    if (loaded) {
-      lenis.start()
-      requestAnimationFrame(() => ScrollTrigger.refresh())
-    } else {
-      lenis.stop()
-    }
-  }, [loaded])
+    // Small timeout to ensure DOM is fully painted before calculating scroll heights
+    const timer = setTimeout(() => {
+      if (window.__lenis) window.__lenis.start()
+      ScrollTrigger.refresh()
+    }, 100)
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <div className="relative min-h-screen bg-ink text-bone antialiased">
       <Cursor />
       <div className="grain" aria-hidden="true" />
-      {!loaded && <Loader onDone={() => setLoaded(true)} />}
-      <Nav ready={loaded} />
+      
+      <Nav ready={true} />
+      
       <main>
-        <Hero start={loaded} />
+        <Hero start={true} />
         <Works />
         <Showcase />
         <About />
