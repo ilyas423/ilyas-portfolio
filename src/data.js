@@ -13,20 +13,7 @@ export const capabilities = [
 ]
 
 export const services = [
-  { 
-    id: '02', 
-    slug: 'visuals', 
-    title: 'short animation',   // <-- Change this to your video title
-    client: 'Personal',         // <-- Change to the artist/client
-    year: '2026', 
-    category: 'motion graphics',     // <-- Change to the category
-    duration: '00:10',          // <-- Change to the duration
-    tags: ['Edit', 'Color'],    // <-- Change to your tags
-    color: '#C7FF4A', 
-    video: '/videos/video2.mp4', // <-- Make sure this matches your file name
-    poster: '', 
-    href: '#' 
-  },
+  { id:'01', title:'Video Editing', blurb:'Narrative pacing, rhythm and structure. From raw rushes to a cut that breathes.', tags:['Narrative','Trailers','Long-form','Social'] },
   { id:'02', title:'Motion Design', blurb:'Kinetic typography, logo systems and title sequences. Motion that carries meaning.', tags:['Kinetic Type','Titles','Logo Reveals','Explainers'] },
   { id:'03', title:'Color Grading', blurb:'Look development and finishing in DaVinci Resolve. Skin-true grades with signature palette.', tags:['Look Dev','Finishing','HDR','Film Emulation'] },
   { id:'04', title:'Sound & Rhythm', blurb:'Sound design, mix and music supervision that locks every cut to the beat.', tags:['Sound Design','Mix','Music Sync'] },
@@ -48,7 +35,20 @@ export const projects = [
     poster: '', 
     href: '#' 
   },
-  { id:'02', slug:'kinetic',    title:'KINETIC',    client:'Nova Studio',    year:'2025', category:'Brand Film',  duration:'01:18', tags:['Edit','Motion'],       color:'#C7FF4A', video:'', poster:'', href:'#' },
+   { 
+    id: '02', 
+    slug: 'visuals', 
+    title: 'short animation', 
+    client: 'Personal', 
+    year: '2026', 
+    category: 'motion graphics', 
+    duration: '00:10', 
+    tags: ['Edit', 'Color'], 
+    color: '#C7FF4A', 
+    video: '/videos/video2.mp4', 
+    poster: '', 
+    href: '#' 
+  },
   { id:'03', slug:'halcyon',    title:'HALCYON',    client:'Pulse Records',  year:'2024', category:'Short Film',  duration:'12:06', tags:['Edit','Sound','Grade'],color:'#6CC6FF', video:'', poster:'', href:'#' },
   { id:'04', slug:'orbit',      title:'ORBIT',      client:'Helix Tech',     year:'2024', category:'Product Launch',duration:'00:45', tags:['3D','Motion'],        color:'#FF8B6C', video:'', poster:'', href:'#' },
   { id:'05', slug:'afterglow',  title:'AFTERGLOW',  client:'Studio Void',    year:'2023', category:'Title Sequence',duration:'01:02', tags:['Design','Motion'],    color:'#FF6CA8', video:'', poster:'', href:'#' },
