@@ -13,7 +13,20 @@ export const capabilities = [
 ]
 
 export const services = [
-  { id:'01', title:'Video Editing', blurb:'Narrative pacing, rhythm and structure. From raw rushes to a cut that breathes.', tags:['Narrative','Trailers','Long-form','Social'] },
+  { 
+    id: '02', 
+    slug: 'visuals', 
+    title: 'short animation',   // <-- Change this to your video title
+    client: 'Personal',         // <-- Change to the artist/client
+    year: '2026', 
+    category: 'motion graphics',     // <-- Change to the category
+    duration: '00:10',          // <-- Change to the duration
+    tags: ['Edit', 'Color'],    // <-- Change to your tags
+    color: '#C7FF4A', 
+    video: '/videos/video2.mp4', // <-- Make sure this matches your file name
+    poster: '', 
+    href: '#' 
+  },
   { id:'02', title:'Motion Design', blurb:'Kinetic typography, logo systems and title sequences. Motion that carries meaning.', tags:['Kinetic Type','Titles','Logo Reveals','Explainers'] },
   { id:'03', title:'Color Grading', blurb:'Look development and finishing in DaVinci Resolve. Skin-true grades with signature palette.', tags:['Look Dev','Finishing','HDR','Film Emulation'] },
   { id:'04', title:'Sound & Rhythm', blurb:'Sound design, mix and music supervision that locks every cut to the beat.', tags:['Sound Design','Mix','Music Sync'] },
