@@ -38,10 +38,10 @@ export const projects = [
    { 
     id: '02', 
     slug: 'visuals', 
-    title: 'short animation', 
+    title: 'Short animation', 
     client: 'Personal', 
     year: '2026', 
-    category: 'motion graphics', 
+    category: 'Motion graphics', 
     duration: '00:10', 
     tags: ['Edit', 'Color'], 
     color: '#C7FF4A', 
