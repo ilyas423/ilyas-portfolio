@@ -49,7 +49,20 @@ export const projects = [
     poster: '', 
     href: '#' 
   },
-  { id:'03', slug:'halcyon',    title:'HALCYON',    client:'Pulse Records',  year:'2024', category:'Short Film',  duration:'12:06', tags:['Edit','Sound','Grade'],color:'#6CC6FF', video:'', poster:'', href:'#' },
+   { 
+    id: '03', 
+    slug: 'third-video', 
+    title: 'Story telling',   // <-- Change this to your video title
+    client: 'Personal',         // <-- Change this to the artist/client
+    year: '2026', 
+    category: 'story telling',    // <-- Change to the category
+    duration: '00:23',          // <-- Change to the duration
+    tags: ['Edit', 'Color'],    // <-- Change to your tags
+    color: '#6CC6FF', 
+    video: '/videos/video3.mp4', // <-- Make sure this matches your file name
+    poster: '', 
+    href: '#' 
+  },
   { id:'04', slug:'orbit',      title:'ORBIT',      client:'Helix Tech',     year:'2024', category:'Product Launch',duration:'00:45', tags:['3D','Motion'],        color:'#FF8B6C', video:'', poster:'', href:'#' },
   { id:'05', slug:'afterglow',  title:'AFTERGLOW',  client:'Studio Void',    year:'2023', category:'Title Sequence',duration:'01:02', tags:['Design','Motion'],    color:'#FF6CA8', video:'', poster:'', href:'#' },
 ]
