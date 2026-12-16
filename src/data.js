@@ -64,5 +64,18 @@ export const projects = [
     href: '#' 
   },
   { id:'04', slug:'orbit',      title:'ORBIT',      client:'Helix Tech',     year:'2024', category:'Product Launch',duration:'00:45', tags:['3D','Motion'],        color:'#FF8B6C', video:'', poster:'', href:'#' },
-  { id:'05', slug:'afterglow',  title:'AFTERGLOW',  client:'Studio Void',    year:'2023', category:'Title Sequence',duration:'01:02', tags:['Design','Motion'],    color:'#FF6CA8', video:'', poster:'', href:'#' },
-]
+    { 
+    id: '05', 
+    slug: 'fifth-video', 
+    title: '3D scene',    // <-- Change this to your video title
+    client: 'Personal',          // <-- Change to the artist/client
+    year: '2026', 
+    category: '3D scene',     // <-- Change to the category
+    duration: '00:07',           // <-- Change to the duration
+    tags: ['Edit', 'Color'],     // <-- Change to your tags
+    color: '#FF8B6C', 
+    video: '/videos/video5.mp4', // <-- Matches your file name
+    poster: '', 
+    href: '#' 
+  },
+  ]
